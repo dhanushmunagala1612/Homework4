@@ -1,0 +1,396 @@
+/* =========================
+   homework4.css — V Care Medicals
+   ========================= */
+
+/* General Page */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f7fa;
+  color: #222;
+  /* Make room so fixed footer does not cover content */
+  padding-bottom: 130px;
+}
+
+/* Banner Layout (protected header) */
+.banner {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #0c5273;
+  color: white;
+  padding: 1.2em 2em;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Left side: logo + name */
+.banner-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.banner-left img {
+  width: 140px;
+  height: 140px;
+  border-radius: 12px;
+  border: 3px solid #ffffffcc;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.banner-left .brand {
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 2.3em;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Right side: welcome + date/time */
+.banner-right {
+  text-align: right;
+}
+
+.banner-right .help {
+  font-size: 1.05em;
+  font-style: italic;
+  color: #dbe9f4;
+}
+
+.welcome-msg {
+  font-size: 1.15em;
+  font-weight: 600;
+  margin-bottom: 0.25em;
+}
+
+/* Returning user bar */
+.returning-user {
+  background: #ffe5c2;
+  color: #7a3f00;
+  padding: 0.5em 2em;
+  border-bottom: 1px solid #f3c38f;
+  font-size: 0.95em;
+}
+.returning-user label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Main Form */
+.form-card {
+  max-width: 950px;
+  margin: 1.5em auto;
+  background: white;
+  padding: 2em;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.form-card h1 {
+  text-align: center;
+  color: #0c5273;
+}
+.section-title {
+  border-bottom: 2px solid #0c5273;
+  margin-top: 1.8em;
+  padding-bottom: 0.3em;
+  color: #0c5273;
+}
+.help {
+  color: #555;
+  font-style: italic;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1em;
+}
+td {
+  padding: 0.5em;
+  vertical-align: top;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3em;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.5em;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 0.95em;
+}
+
+/* Buttons */
+.button {
+  background-color: #0c5273;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7em 1.3em;
+  font-size: 1em;
+  cursor: pointer;
+  margin-right: 10px;
+}
+.button.secondary {
+  background-color: #aaa;
+}
+.button:hover {
+  opacity: 0.9;
+}
+
+/* Clean Review Panel Table Layout */
+.review-table {
+  width: 100%;
+  background: #f8f8f8;
+  padding: 1.2em 1.5em;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+}
+
+.rt-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  align-items: start;
+  gap: 1em;
+}
+
+.rt-label {
+  font-weight: bold;
+  color: #0c5273;
+  white-space: nowrap;
+}
+
+.rt-value {
+  color: #333;
+  line-height: 1.4em;
+  word-break: break-word;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .rt-row {
+    grid-template-columns: 1fr;
+  }
+  .rt-label {
+    margin-bottom: 3px;
+  }
+}
+
+/* Footer (protected) */
+#footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #0c5273;
+  color: white;
+  text-align: center;
+  padding: 1.1em;
+  font-size: 0.95em;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.25);
+}
+#footer button {
+  margin-top: 8px;
+}
+
+/* Password validation box */
+.password-message {
+  display: none;
+  background: #f9f9f9;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.8em 1em;
+  margin-top: 0.5em;
+  font-size: 0.9em;
+  line-height: 1.4em;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.password-message ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.5em 0 0;
+}
+
+.password-message li {
+  margin-bottom: 0.2em;
+}
+
+.password-message .valid {
+  color: green;
+}
+
+.password-message .invalid {
+  color: red;
+}
+
+.field-error {
+  color: #b00020;
+  font-size: 0.9em;
+  margin-top: 4px;
+  min-height: 1.1em;
+}
+
+/* ===============================
+   Medical Section Grid Layout
+   =============================== */
+.medical-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 28px;
+  margin-top: 1em;
+}
+
+.field-group {
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.group-title {
+  display: block;
+  margin-bottom: 6px;
+  color: #0c5273;
+  font-weight: 600;
+}
+
+.group-title.small {
+  font-size: 0.9rem;
+  margin-top: 6px;
+  color: #333;
+}
+
+.option-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 4px;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+  margin-top: 6px;
+}
+
+.medical-grid label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.medical-grid input[type="radio"],
+.medical-grid input[type="checkbox"] {
+  transform: scale(1.2);
+}
+
+/* Consent + Buttons */
+.consent-row {
+  margin-top: 1.2em;
+  padding: 0.4em 0;
+  text-align: left;
+}
+
+.button-row {
+  text-align: center;
+  margin-top: 1.5em;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .medical-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Checkboxes / radios */
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  height: 1.1em;
+  margin: 0;
+  display: inline-block;
+}
+
+.medical-grid label,
+.consent-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slider-value {
+  display: inline-block;
+  margin-left: 10px;
+  font-weight: 600;
+  color: #0c5273;
+}
+
+.consent-row input[type="checkbox"] {
+  transform: scale(1.1);
+}
+
+#salary,
+#homeBudget {
+  width: 90%;
+}
+
+/* Form status (for validate button feedback) */
+.form-status {
+  margin-top: 0.8em;
+  font-size: 0.95em;
+  min-height: 1.2em;
+}
+.form-status.ok {
+  color: #0a7a2f;
+}
+.form-status.error {
+  color: #b00020;
+}
+
+/* iFrame section */
+.info-section {
+  max-width: 950px;
+  margin: 0 auto 5em;
+  background: #ffffff;
+  padding: 1.8em 2em 2.3em;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.iframe-wrapper {
+  margin-top: 1em;
+  border-radius: 10px;
+  border: 1px solid #d0d7de;
+  overflow: hidden;
+  height: 260px;
+  background: #f8f8f8;
+}
+
+.iframe-wrapper iframe {
+  border: none;
+  width: 100%;
+  height: 100%;
+}
